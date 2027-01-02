@@ -1,3 +1,17 @@
+# Declare Erlang and an Elixir build compiled for the same OTP major, e.g.:
+#
+# mise use erlang@29 elixir@1.20.4-otp-29
+#
+# `elixir --version` reports both the Elixir and the Erlang/OTP version,
+# which helps diagnose a mismatched pair. When both tools are configured,
+# mise installs Erlang before Elixir.
+
+# mise exec -- elixir --version
+#
+# In an existing Mix project, run `mise exec -- mix deps.get` to fetch
+# the application's dependencies; selecting Elixir does not install them.
+# Add -g to mise use to set personal defaults.
+#
 [tools]
 erlang = "29"
 elixir = "1.20.4-otp-29"
