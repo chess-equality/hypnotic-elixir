@@ -24,13 +24,24 @@ config :hypnotic_elixir, HypnoticElixirWeb.Endpoint,
   # Binding to loopback ipv4 address prevents access from other machines.
   # Change to `ip: {0, 0, 0, 0}` to allow access from other machines.
   http: [ip: {127, 0, 0, 1}],
+  static_url: [host: "localhost", port: 5173],
   check_origin: false,
   code_reloader: true,
   debug_errors: true,
   secret_key_base: "f+Um0NpP3314+q/LsDZI1Md0DyExKSfyEBUevya4G1NjxW7w6CeySLu/wW1kZkRt",
   watchers: [
-    esbuild: {Esbuild, :install_and_run, [:hypnotic_elixir, ~w(--sourcemap=inline --watch)]},
-    tailwind: {Tailwind, :install_and_run, [:hypnotic_elixir, ~w(--watch)]}
+    vite:
+      {System, :cmd,
+       [
+         "bun",
+         ["x", "vite", "dev"],
+         [
+           cd: Path.expand("../assets", __DIR__),
+           env: [{"MIX_BUILD_PATH", Mix.Project.build_path()}],
+           into: IO.stream(:stdio, :line),
+           stderr_to_stdout: true
+         ]
+       ]}
   ]
 
 # ## SSL Support

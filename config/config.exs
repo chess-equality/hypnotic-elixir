@@ -95,28 +95,6 @@ config :hypnotic_elixir, HypnoticElixirWeb.Endpoint,
 # at the `config/runtime.exs`.
 config :hypnotic_elixir, HypnoticElixir.Mailer, adapter: Swoosh.Adapters.Local
 
-# Configure esbuild (the version is required)
-config :esbuild,
-  version: "0.25.4",
-  hypnotic_elixir: [
-    args:
-      ~w(js/index.tsx js/app.js --bundle --target=es2022 --outdir=../priv/static/assets --external:/fonts/* --external:/images/* --alias:@=. --splitting --format=esm),
-    cd: Path.expand("../assets", __DIR__),
-    env: %{"NODE_PATH" => Enum.join([Path.expand("../deps", __DIR__), Path.expand(Mix.Project.build_path()), Path.expand("../_build/dev", __DIR__)], ":")}
-  ]
-
-# Configure tailwind (the version is required)
-config :tailwind,
-  version: "4.3.3",
-  hypnotic_elixir: [
-    args: ~w(
-      --input=assets/css/app.css
-      --output=priv/static/assets/css/app.css
-    ),
-    cd: Path.expand("..", __DIR__),
-    env: %{"NODE_PATH" => Enum.join([Path.expand("../deps", __DIR__), Path.expand(Mix.Project.build_path()), Path.expand("../_build/dev", __DIR__)], ":")}
-  ]
-
 # Configure Elixir's Logger
 config :logger, :default_formatter,
   format: "$time $metadata[$level] $message\n",
@@ -130,4 +108,4 @@ config :phoenix, :json_library, Jason
 import_config "#{config_env()}.exs"
 
 # Launchpad
-# It's like a system down, hypnotic elixir"
+# It's like a system down, hypnotic elixir

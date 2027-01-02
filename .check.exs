@@ -46,6 +46,6 @@
 
     # Custom shell commands: pass the full command list via `command:`
     {:ash_codegen, command: ["mix", "ash.codegen", "--check"]},
-    {:tsc, command: ["bun", "x", "tsc", "--noEmit"]}
+    {:tsc, command: ["bun", "--cwd", "assets", "run", "typecheck"]}
   ]
 ]

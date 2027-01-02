@@ -45,32 +45,33 @@ mix igniter.install credo,dialyxir,sobelow,ex_check
 mix ash.codegen --dev
 ```
 
-## bun-react-tailwind-shadcn-template
+## Frontend & Development Commands
 
-To install dependencies:
-
-```bash
-bun install
-```
-
-To start a development server:
+All frontend code and tooling are consolidated inside `assets/` and bundled by Vite (`phoenix_vite`) with Bun:
 
 ```bash
-bun dev
+# Install Elixir & frontend dependencies, set up DB, and run initial asset build
+mix setup
+
+# Start Phoenix (http://localhost:4000) and Vite HMR (http://localhost:5173)
+mix phx.server
+
+# Type-check generated AshTypescript RPC client and React components
+bun --cwd assets run typecheck
+
+# Build production assets into priv/static/
+mix assets.build
+
+# Run project checks (compiler, formatter, credo, dialyzer, sobelow, ex_unit, ash.codegen, tsc)
+mix check
+
+# Pre-commit verification
+mix precommit
 ```
 
-To run for production:
+## Configuration & Roadmap Notes
 
-```bash
-bun start
-```
-
-To type check:
-
-```bash
-bun check
-```
-
-Run `bun lint` to find problems in the code and `bun fmt` to format it.
-
-This project was created using `bun init` in bun v1.5.0. [Bun](https://bun.com) is a fast all-in-one JavaScript runtime.
+- **`ash_typescript` Zod & Phoenix Channels Flags (`config/config.exs`):**
+  `generate_zod_schemas` and `generate_phx_channel_rpc_actions` are currently `false` while no Ash domain resources exist yet. Once we add Ash resources and real-time Phoenix Channels in the roadmap, install `zod` in `assets/package.json` and flip `generate_zod_schemas: true` and `generate_phx_channel_rpc_actions: true`.
+- **Replacing `daisyUI` Later (`assets/package.json` & `assets/css/app.css`):**
+  `daisyui` is kept temporarily so the generated `/ash-typescript` starter demo page (`assets/js/index.tsx`) continues to render cleanly. Once that starter page is replaced with custom Tailwind CSS v4 + Radix UI / shadcn components (`assets/js/components/ui/`), remove `daisyui` from `assets/package.json` and the `@plugin "daisyui"` blocks from `assets/css/app.css`.
